@@ -5,8 +5,8 @@ import './App.css';
 function getMatchData() {
   return {
     league: {
-      name: "La Liga",
-      competition: "Fútbol • Primera Equipo"
+  name: "La Liga",
+  competition: "Fútbol · Primer Equipo"
     },
     matchInfo: {
       jornada: 3,
@@ -17,8 +17,8 @@ function getMatchData() {
     teams: {
       home: {
         name: "Real Madrid", 
-        shortName: "R.M.",
-        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAcfiXJvO7X66t12bY_u-gExAuIIxBq8rD4Q&s",
+  shortName: "R",
+        logo: "https://assets.realmadrid.com/is/image/realmadrid/3kq9cckrnlogidldtdie2fkbl?$Mobile$&fit=wrap&wid=144&hei=144",
         colors: {
           primary: "#ffffff",
           secondary: "#000040"
@@ -26,7 +26,7 @@ function getMatchData() {
       },
       away: {
         name: "Mallorca",
-        shortName: "Ma...",
+  shortName: "M",
         logo: "https://upload.wikimedia.org/wikipedia/fr/thumb/9/97/RCD_Mallorca_%28logo%29.svg/1547px-RCD_Mallorca_%28logo%29.svg.png",
         colors: {
           primary: "#ff0000",
@@ -56,11 +56,11 @@ function TeamCrest({ team, position }) {
       {position === 'left' && (
         <div className="team-name-right">
           <div className="team-short-name">{team.shortName}</div>
+          <span className="team-short-dots">e...</span>
         </div>
       )}
-      
       <div className="crest-circle">
-        <div className={`crest-icon ${team.name.includes('Real') ? 'real-madrid' : 'mallorca'}`}>
+        <div className={`crest-icon ${team.name.includes('Real') ? 'real-madrid' : 'mallorca'}`}> 
           <img 
             src={team.logo} 
             alt={`${team.name} logo`}
@@ -68,9 +68,9 @@ function TeamCrest({ team, position }) {
           />
         </div>
       </div>
-      
       {position === 'right' && (
         <div className="team-name-left">
+          <span className="team-short-dots">a...</span>
           <div className="team-short-name">{team.shortName}</div>
         </div>
       )}
@@ -81,9 +81,9 @@ function TeamCrest({ team, position }) {
 // Función componente para los botones de acción
 function ActionButton({ action, variant = 'secondary' }) {
   return (
-    <button className={`action-button ${variant}`}>
+    <button className={`action-button ${variant}`}> 
       <div className="button-content">
-        {action.icon && <span className="button-icon">{action.icon}</span>}
+        {variant === 'primary' && <span className="button-icon">🎫</span>}
         <span className="button-text">{action.text}</span>
       </div>
     </button>
@@ -99,9 +99,11 @@ function LeagueInfo({ matchData }) {
         <div className="league-details">
           <div>Jornada {matchData.matchInfo.jornada}</div>
           <div>{matchData.matchInfo.stadium}</div>
+          <div className="league-tv-icon">
+            <span role="img" aria-label="tv">&#128187;</span>
+          </div>
         </div>
       </div>
-      
       <div className="league-competition">
         {matchData.league.competition}
       </div>
@@ -115,16 +117,14 @@ function MatchSection({ matchData }) {
     <div className="match-section">
       {/* Equipo Local */}
       <TeamCrest team={matchData.teams.home} position="left" />
-
       {/* Marcador/Hora */}
       <div className="score-section">
-        <span className="score-dash">–</span>
+        <span className="score-dash">-</span>
         <div className="time-box">
           <span className="match-time">{matchData.matchInfo.time}</span>
         </div>
-        <span className="score-dash">–</span>
+        <span className="score-dash">-</span>
       </div>
-
       {/* Equipo Visitante */}
       <TeamCrest team={matchData.teams.away} position="right" />
     </div>
